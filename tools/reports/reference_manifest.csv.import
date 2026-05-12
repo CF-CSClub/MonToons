@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://brvnxlmxo7a3a"
+
+[deps]
+
+files=["res://tools/reports/reference_manifest.target.translation", "res://tools/reports/reference_manifest.category.translation", "res://tools/reports/reference_manifest.pages.translation", "res://tools/reports/reference_manifest.action.translation"]
+
+source_file="res://tools/reports/reference_manifest.csv"
+dest_files=["res://tools/reports/reference_manifest.target.translation", "res://tools/reports/reference_manifest.category.translation", "res://tools/reports/reference_manifest.pages.translation", "res://tools/reports/reference_manifest.action.translation"]
+
+[params]
+
+compress=true
+delimiter=0

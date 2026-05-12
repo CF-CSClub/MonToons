@@ -1,0 +1,169 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0901961, 0.113725, 0.180392, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Toolbar" type="PanelContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+
+[node name="ToolbarPadding" type="MarginContainer" parent="RootMargin/Layout/Toolbar"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ToolbarRow" type="HBoxContainer" parent="RootMargin/Layout/Toolbar/ToolbarPadding"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="RootMargin/Layout/Toolbar/ToolbarPadding/ToolbarRow"]
+layout_mode = 2
+text = "MonToons Desktop Prototype"
+theme_override_font_sizes/font_size = 28
+
+[node name="ToolbarSpacer" type="Control" parent="RootMargin/Layout/Toolbar/ToolbarPadding/ToolbarRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PrevMapButton" type="Button" parent="RootMargin/Layout/Toolbar/ToolbarPadding/ToolbarRow"]
+layout_mode = 2
+text = "Prev Map"
+
+[node name="MapSelect" type="OptionButton" parent="RootMargin/Layout/Toolbar/ToolbarPadding/ToolbarRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="NextMapButton" type="Button" parent="RootMargin/Layout/Toolbar/ToolbarPadding/ToolbarRow"]
+layout_mode = 2
+text = "Next Map"
+
+[node name="OpenRulesButton" type="Button" parent="RootMargin/Layout/Toolbar/ToolbarPadding/ToolbarRow"]
+layout_mode = 2
+text = "Open Rules"
+
+[node name="RefreshButton" type="Button" parent="RootMargin/Layout/Toolbar/ToolbarPadding/ToolbarRow"]
+layout_mode = 2
+text = "Refresh Assets"
+
+[node name="ContentSplit" type="HSplitContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+split_offset = 1020
+
+[node name="BoardPanel" type="PanelContainer" parent="RootMargin/Layout/ContentSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BoardPadding" type="MarginContainer" parent="RootMargin/Layout/ContentSplit/BoardPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="BoardLayout" type="VBoxContainer" parent="RootMargin/Layout/ContentSplit/BoardPanel/BoardPadding"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="CurrentMapLabel" type="Label" parent="RootMargin/Layout/ContentSplit/BoardPanel/BoardPadding/BoardLayout"]
+layout_mode = 2
+text = "Battle Map"
+theme_override_font_sizes/font_size = 22
+
+[node name="MapTexture" type="TextureRect" parent="RootMargin/Layout/ContentSplit/BoardPanel/BoardPadding/BoardLayout"]
+custom_minimum_size = Vector2(960, 640)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Sidebar" type="PanelContainer" parent="RootMargin/Layout/ContentSplit"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+
+[node name="SidebarPadding" type="MarginContainer" parent="RootMargin/Layout/ContentSplit/Sidebar"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="SidebarLayout" type="VBoxContainer" parent="RootMargin/Layout/ContentSplit/Sidebar/SidebarPadding"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="TokensTitle" type="Label" parent="RootMargin/Layout/ContentSplit/Sidebar/SidebarPadding/SidebarLayout"]
+layout_mode = 2
+text = "Character Tokens"
+theme_override_font_sizes/font_size = 20
+
+[node name="TokenList" type="ItemList" parent="RootMargin/Layout/ContentSplit/Sidebar/SidebarPadding/SidebarLayout"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectedTokenLabel" type="Label" parent="RootMargin/Layout/ContentSplit/Sidebar/SidebarPadding/SidebarLayout"]
+layout_mode = 2
+text = "Selected Token"
+
+[node name="TokenPreviewFrame" type="CenterContainer" parent="RootMargin/Layout/ContentSplit/Sidebar/SidebarPadding/SidebarLayout"]
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+
+[node name="TokenPreview" type="TextureRect" parent="RootMargin/Layout/ContentSplit/Sidebar/SidebarPadding/SidebarLayout/TokenPreviewFrame"]
+custom_minimum_size = Vector2(196, 196)
+layout_mode = 2
+
+[node name="SidebarHint" type="Label" parent="RootMargin/Layout/ContentSplit/Sidebar/SidebarPadding/SidebarLayout"]
+layout_mode = 2
+text = "Use this panel to browse tokens while you prototype the board scene."
+autowrap_mode = 3
+
+[node name="FooterPanel" type="PanelContainer" parent="RootMargin/Layout"]
+layout_mode = 2
+
+[node name="FooterPadding" type="MarginContainer" parent="RootMargin/Layout/FooterPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="FooterLabel" type="Label" parent="RootMargin/Layout/FooterPanel/FooterPadding"]
+layout_mode = 2
+text = "Desktop-first Godot starter project ready."
